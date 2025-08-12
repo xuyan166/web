@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-box-sizing: border-box;
+        }
+
+        :root {
+            --tColor: #FFF;
+            --app-padding: 15px;
+            --app-bg-color: rgb(50, 50, 50);
+            --box-gap: 12px;
+            --box-radius: 12px;
+            --box-padding: 15px;
+            --box-bg-color: rgb(60, 60, 60);
+            --bar-radius: 8px;
+            --bar-padding: 12px;
+            --bar-bg-color: rgb(75, 75, 75);
+            --bar-bg-color2: rgb(90, 90, 90);
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: '微软雅黑';
+        }
+
+        .flexBox-row {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .flexBox-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #app {
+            padding: var(--app-padding);
+            background: var(--app-bg-color);
+            position: relative;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        #aside-bar {
+            width: 210px;
+            height: auto;
+            padding: var(--box-padding);
+            margin-right: var(--box-gap);
+            border-radius: var(--box-radius);
+            background: var(--box-bg-color);
+        }
+
+        #Author {
+            display: flex;
+            justify-content: center;
+            padding: var(--box-gap) 0;
+        }
+
+        #image {
+            width: 100px;
+            height: 100px;
+            border: 4px solid var(--bar-bg-color);
+            border-radius: 50%;
+            color: var(--tColor);
+        }
+
+        #AllTestCtrl {
+            margin-top: var(--box-padding);
+        }
+
+        #AllTestCtrl>:not(:first-child) {
+            margin-top: var(--box-gap);
+        }
+
+        #Version {
+            width: 100%;
+            margin-top: auto;
+            color: var(--tColor);
+            text-align: center;
+            font-size: 14px;
+            line-height: 14px;
+        }
+
+        .selectBox,
+        .inputBox {
+            width: 100%;
+            height: 40px;
+            position: relative;
+        }
+
+        ._input {
+            width: 100%;
+            height: 100%;
+            color: var(--tColor);
+            text-align: center;
+            font-size: 12px;
+            line-height: 0;
+            border: none;
+            border-radius: var(--bar-radius);
+            background: var(--bar-bg-color);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .panel {
+            top: 100%;
+            width: 100%;
+            position: absolute;
+            border-radius: var(--box-radius);
+            background: var(--app-bg-color);
+            transition-property: height;
+            overflow: hidden;
+        }
+
+        .pItems {
+            height: 35px;
+        }
+
+        .pItems:hover {
+            background-color: var(--bar-bg-color);
+        }
+
+        .btn {
+            height: 40px;
+            border-radius: var(--bar-radius);
+            background-color: var(--bar-bg-color);
+        }
+
+        .btn:hover {
+            background-color: var(--bar-bg-color2);
+        }
+
+        .pItems,
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--tColor);
+            font-size: 12px;
+            line-height: 0;
+            width: 100%;
+            transition: background-color .3s;
+            cursor: pointer;
+        }
+
+        .entry {
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 70px;
+            padding: 0 var(--box-padding);
+            margin-bottom: var(--box-gap);
+            border-radius: var(--box-radius);
+            background: var(--box-bg-color);
+        }
+
+        #appName {
+            height: 40px;
+            padding: var(--bar-padding);
+            color: var(--tColor);
+            font-size: 14px;
+            line-height: 14px;
+        }
+
+        .items-bar {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            border-radius: var(--bar-radius);
+            background: var(--bar-bg-color);
+            overflow: hidden;
+        }
+
+        .btn.items {
+            width: 40px;
+            padding: var(--bar-padding);
+            border: none;
+            border-radius: 0;
+            position: relative;
+        }
+
+        .icon {
+            display: block;
+            width: 100%;
+            height: 100%;
+            fill: var(--tColor);
+        }
+
+        .slider-box {
+            justify-content: space-between;
+            width: 100%;
+            height: 35px;
+            padding: 5px;
+            border-radius: var(--bar-radius);
+            background: var(--bar-bg-color);
+        }
+
+        .swiper {
+            width: 25px;
+            padding: calc(var(--bar-padding)/1.5);
+            border-radius: inherit;
+            cursor: pointer;
+            transition: background-color .3s;
+        }
+
+        .swiper:hover {
+            background-color: var(--bar-bg-color2);
+        }
+
+        .pageBox {
+            display: flex;
+            align-items: center;
+            color: var(--tColor);
+            font-size: 11px;
+            line-height: 0;
+        }
+
+        #flash {
+            border: none;
+            border-radius: var(--box-radius);
+            overflow: hidden;
+        }
+
+        #modal {
+            align-items: center;
+            justify-content: center;
+            top: 0;
+            left: 0;
+            position: absolute;
+            background: rgba(50, 50, 50, .5);
+            width: 100%;
+            height: 100%;
+        }
+
+        #msg-box {
+            width: 400px;
+            height: 280px;
+            padding: 20px;
+            font-size: 14px;
+            border-radius: var(--box-radius);
+            background: var(--tColor);
+        }
+
+        #title {
+            line-height: 14px;
+        }
+
+        #text-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto 0;
+        }
+
+        #text-area>p {
+            max-width: 300px;
+            line-height: 24px;
+        }
+
+        #confirm {
+            margin-top: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app" class="flexBox-row">
+        <div id="aside-bar" class="flexBox-column">
+            <div id="Author">
+                <img id="image" src="https://qlogo4.store.qq.com/qzone/12345/3184668964/640" title="3184668964">
+            </div>
+            <div id="AllTestCtrl" class="flexBox-column">
+                <div class="selectBox" id="type" title="类型">
+                    <input class="_input">
+                    <div class="panel"></div>
+                </div>
+                <div class="selectBox" id="func" title="功能">
+                    <input class="_input">
+                    <div class="panel"></div>
+                </div>
+                <div class="inputBox" id="str" title="值">
+                    <input class="_input">
+                </div>
+                <div class="inputBox" id="value" title="数值">
+                    <input class="_input">
+                </div>
+                <div class="btn" id="cheating" title="修改">change</div>
+            </div>
+            <div id="Version">
+                <p>v&nbsp;1.0.0</p>
+            </div>
+        </div>
+        <div id="box" class="flexBox-column">
+            <div class="flexBox-row entry">
+                <div class="items-bar">
+                    <div id="appName">
+                        <p>寒尘4399游戏助手系列-爆枪突击</p>
+                    </div>
+                </div>
+                <div class="items-bar">
+                    <div class="btn items" id="close" title="关闭">
+                        <svg class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M270.634667 210.304L512 451.626667l241.365333-241.322667a42.666667 42.666667 0 0 1 60.330667 60.330667L572.373333 512l241.322667 241.365333a42.666667 42.666667 0 0 1-60.330667 60.330667L512 572.373333l-241.365333 241.322667a42.666667 42.666667 0 1 1-60.330667-60.330667L451.626667 512 210.304 270.634667A42.666667 42.666667 0 0 1 270.634667 210.346667z">
+                            </path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="flexBox-row entry">
+                <div class="items-bar">
+                    <div class="btn items" id="refresh" title="刷新">
+                        <svg class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M513.34 831.74C337.03 831.74 193.6 688.31 193.6 512c0-71.09 23.31-138.85 65.53-194.03v51.61c0 17.67 14.33 32 32 32s32-14.33 32-32V239.45c0-5.87-1.59-11.36-4.34-16.09-0.06-0.1-0.11-0.2-0.17-0.3-0.16-0.28-0.34-0.55-0.51-0.82-0.13-0.2-0.26-0.41-0.39-0.61-0.08-0.13-0.17-0.25-0.26-0.37a35.5 35.5 0 0 0-1.58-2.13c-6.81-8.35-16.96-12.35-26.95-11.69h-130c-17.67 0-32 14.33-32 32s14.33 32 32 32h55.35C159.8 339 129.6 423.35 129.6 512c0 51.79 10.15 102.05 30.17 149.38 19.33 45.7 46.99 86.74 82.23 121.97 35.23 35.23 76.27 62.9 121.97 82.23 47.33 20.02 97.59 30.17 149.38 30.17 17.67 0 32-14.33 32-32s-14.34-32.01-32.01-32.01zM855.38 762.3h-51.23c19.81-23 36.93-48.3 50.75-75.22 27.6-53.74 42.18-114.28 42.18-175.08 0-51.79-10.15-102.05-30.17-149.38-19.33-45.7-46.99-86.73-82.23-121.97-35.23-35.23-76.27-62.9-121.97-82.23-47.33-20.02-97.59-30.17-149.38-30.17-17.67 0-32 14.33-32 32s14.33 32 32 32c176.31 0 319.74 143.44 319.74 319.74 0 78.31-27.68 151.61-77.6 209.05l0.24-56.04c0.08-17.67-14.19-32.06-31.86-32.14h-0.14c-17.61 0-31.92 14.24-32 31.86l-0.55 129.43a31.988 31.988 0 0 0 9.32 22.71 31.68 31.68 0 0 0 5.33 4.3c0.02 0.01 0.04 0.02 0.06 0.04 0.48 0.31 0.97 0.61 1.47 0.89l0.15 0.09c0.5 0.28 1 0.54 1.51 0.8 0.03 0.01 0.05 0.03 0.08 0.04 1.64 0.8 3.34 1.46 5.1 1.98 0.01 0 0.02 0.01 0.03 0.01 0.55 0.16 1.1 0.3 1.66 0.43 0.07 0.02 0.15 0.03 0.22 0.05 0.5 0.11 1 0.21 1.5 0.3 0.1 0.02 0.2 0.04 0.3 0.05 0.48 0.08 0.96 0.15 1.44 0.21 0.11 0.01 0.23 0.03 0.34 0.04 0.48 0.05 0.95 0.09 1.43 0.12l0.34 0.03c0.53 0.03 1.07 0.04 1.61 0.05h132.31c17.67 0 32-14.33 32-32s-14.31-31.99-31.98-31.99z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div class="btn items" id="sound" title="音量" state="close"></div>
+                </div>
+                <div class="items-bar">
+                    <div class="btn items" id="help" title="帮助">
+                        <svg class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M955.32573 450.563251C950.750576 206.405729 761.48587 9.18282 529.063355 9.18282h-34.128516c-232.422514 0-421.687221 197.224716-426.262375 441.349725C27.850098 474.179571 0 517.834089 0 568.323342v68.266064c0 75.295871 61.238065 136.532129 136.532129 136.532129 75.297677 0 136.533935-61.236258 136.533936-136.532129v-68.266064c-0.108373-74.833479-60.401785-135.654307-135.238876-136.405694 13.351574-197.791868 168.2078-354.47057 357.105843-354.47057h34.128517c188.930556 0 343.756076 156.676895 357.114875 354.47057-74.835285 0.751387-135.139534 61.570409-135.244295 136.405694v68.266064c0 61.633627 41.295596 113.24996 97.487083 130.147143a360.013857 360.013857 0 0 1-204.734976 132.782418c-11.550773-34.65232-43.954351-58.055506-80.483333-58.131367-47.124266 0-85.334839 38.210573-85.334838 85.336645 0 47.113428 38.210573 85.325807 85.334838 85.325807a85.007913 85.007913 0 0 0 72.393276-40.641744 429.271536 429.271536 0 0 0 296.790757-206.514102c53.189551-18.634766 91.615064-68.813349 91.615064-128.3048v-68.266064c0-50.489253-27.850098-94.143771-68.67427-117.760091z m-750.52573 117.760091v68.266064c0 37.64342-30.611807 68.266065-68.266065 68.266065-37.652451 0-68.266065-30.624451-68.266064-68.266065v-68.266064c0-37.652451 30.613614-68.266065 68.266064-68.266065 37.654257 0 68.266065 30.613614 68.266065 68.266065z m750.933935 68.26787c0 36.5922-29.016916 66.315348-65.191879 67.955395-0.88866-0.417237-1.77732-0.834473-2.667786-1.264353-0.234809 0.556316-0.610502 0.995227-0.847117 1.500968-37.504341-0.236615-67.783804-30.689475-67.827153-68.19201v-68.266064c0-37.652451 30.624451-68.266065 68.266065-68.266065 37.652451 0 68.266065 30.613614 68.266064 68.266065l0.001806 68.266064z">
+                            </path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <iframe id='flash' width='950' height='600'
+                src='http://sbai.4399.com/4399swf/upload_swf/ftp15/linxy/20150324/gun/v3470.htm' frameborder='no'
+                scrolling='no'>
+            </iframe>
+            <div class="flexBox-row entry" style="margin:0;margin-top:var(--box-gap);"></div>
+        </div>
+        <div id="modal">
+            <div id="msg-box" class="flexBox-column">
+                <div id="title">提示</div>
+                <div id="text-area">
+                    <p></p>
+                </div>
+                <div id="confirm" class="btn">确认</div>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript" charset="utf-8">
+        let normal = {
+            achieve: {
+                cn: "勋章",
+                func: {
+                    completeAllAchieve: '解锁所有勋章',
+                    reachieve: '删除当前类型'
+                }
+            }, ai: {
+                cn: "AI",
+                func: {
+                    heroAI: 'P1-开启/关闭AI',
+                    stopEnemy: '怪物-开启/关闭攻击',
+                    stopWe: '队友-开启/关闭攻击',
+                    parasiticBoss: '寄生首领',
+                    parasiticPet: '寄生尸宠',
+                    parasiticId: {
+                        cn: '寄生指定实体',
+                        el: ['str'],
+                        ph: ['实体ID']
+                    },
+                    charmAndParasiticNear: '寄生附近敌人',
+                    aiTestMode: {
+                        cn: '设置AI模式',
+                        el: ['str'],
+                        ph: ['代码']
+                    }
+                }
+            }, arena: {
+                cn: "竞技场",
+                func: {
+                    setArenaTimeMul: {
+                        cn: '设置时间倍数',
+                        el: ['value'],
+                        ph: ['倍数']
+                    },
+                    setArenaNum: {
+                        cn: '设置挑战次数',
+                        el: ['value'],
+                        ph: ['次数']
+                    },
+                    setArenaScore: {
+                        cn: '设置竞技场分数',
+                        el: ['value'],
+                        ph: ['分数']
+                    }
+                }
+            }, drop: {
+                cn: "掉落",
+                func: {
+                    dropTest: {
+                        cn: '开启掉落测试',
+                        el: ['value'],
+                        ph: ['倍率']
+                    },
+                    closeDropTest: {
+                        cn: '开启/关闭掉落测试',
+                        el: ['value'],
+                        ph: ['倍率']
+                    }
+                }
+            }, equip: {
+                cn: "装备",
+                func: {
+                    addArmsChip: {
+                        cn: '添加所有武器碎片',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    addRareArms: '添加所有稀有武器',
+                    addBlackArms: '添加所有黑色武器',
+                    setStrengthenLv: {
+                        cn: '设置强化等级(武器)',
+                        el: ['value'],
+                        ph: ['强化等级']
+                    },
+                    setEvoLv: {
+                        cn: '设置进化等级(武器)',
+                        el: ['value'],
+                        ph: ['进化等级']
+                    },
+                    sameToFirst: {
+                        cn: '复制属性(1)',
+                        msg: '执行对象：角色武器(now/first)<br>作用对象：背包所有武器<br>复制属性：零件,等级,强化等级,元素等级'
+                    },
+                    bagSameToFirst: {
+                        cn: '复制属性(2)',
+                        msg: '执行对象：角色武器(now/first)<br>作用对象：背包所有武器<br>复制属性：地面反弹次数,击中反弹次数,穿墙深度,穿人个数,暴击倍数,暴击概率,瞬间连发概率,技能,神级技能'
+                    },
+                    addEquipChip: {
+                        cn: '添加所有装备碎片',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    addSuit: '添加所有套装',
+                    addAllFashion: '添加所有时装',
+                    addAllDevice: {
+                        cn: '添加所有装置',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    addAllWeapon: {
+                        cn: '添加所有副手',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    setFirstArmsGodSkill: {
+                        cn: '设置神级技能(武器)',
+                        el: ['str'],
+                        ph: ['技能名,技能名...']
+                    },
+                    addRanBlackArms: {
+                        cn: '添加随机黑色武器',
+                        el: ['str'],
+                        ph: ['等级,数量']
+                    },
+                    testBlackArms: '背包所有武器升级99',
+                    addBlackArmsPro: '大幅增加黑色武器掉率',
+                    showArmsCreator: '显示武器生成器'
+                }
+            }, head: {
+                cn: "称号",
+                func: {
+                    addNowHead: '添加指定称号'
+                }
+            }, level: {
+                cn: "地图",
+                func: {
+                    unlockGoto: {
+                        cn: '解锁至指定地图',
+                        el: ['str'],
+                        ph: ['地图名']
+                    },
+                    setAllDemDiy: {
+                        cn: '设置地图模式',
+                        el: ['str'],
+                        ph: ['代码']
+                    },
+                    stopAccOpen: '开启防加速检测',
+                    unlockAllMap: '解锁所有地图',
+                    winAllMap: '通关所有地图',
+                    unlockAllDiff: '解锁所有难度',
+                    setDpsMul: {
+                        cn: '设置P1战斗力倍数',
+                        el: ['value'],
+                        ph: ['倍数']
+                    },
+                    testEnemy: '开启/关闭小怪出兵',
+                    testLevel: '沃土镇设置测试状态',
+                    setAnger: {
+                        cn: '设置副手所需怒气值',
+                        el: ['value'],
+                        ph: ['怒气值']
+                    },
+                    setEndlessLv: {
+                        cn: '设置当前无尽层级',
+                        el: ['value'],
+                        ph: ['层级']
+                    },
+                    setBossLifePer: {
+                        cn: '设置敌人生命值百分比',
+                        el: ['value'],
+                        ph: ['百分之']
+                    },
+                    setWeLifePer: {
+                        cn: '设置队友生命值百分比',
+                        el: ['value'],
+                        ph: ['百分之']
+                    },
+                    killAllPartner: '杀死我方所有队友',
+                    openAllSweeping: '开启所有难度扫荡',
+                    clearMainCharger: '清空P1弹夹和携弹量',
+                    moveBody: {
+                        cn: '移动实体到指定位置',
+                        el: ['str'],
+                        ph: ['实体ID,X,Y']
+                    }
+                }
+            }, more: {
+                cn: "队友",
+                func: {
+                    addMore: '添加队友(小樱)'
+                }
+            }, other: {
+                cn: "其他",
+                func: {
+                    setPartnerExploit: {
+                        cn: '设置功勋值',
+                        el: ['value'],
+                        ph: ['功勋值']
+                    },
+                    setActive: {
+                        cn: '设置活跃度',
+                        el: ['value'],
+                        ph: ['活跃值']
+                    },
+                    showParts90: '显示90级零件套数',
+                    showSpecialParts: '显示特殊零件数量',
+                    addAllFood: {
+                        cn: '添加所有食材',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    setFoodProfiAll: {
+                        cn: '设置厨艺值',
+                        el: ['value'],
+                        ph: ['厨艺值']
+                    }
+                }
+            }, pay: {
+                cn: "充值",
+                func: {
+                    testYue: {
+                        cn: '设置黄金',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    testChongZhi: {
+                        cn: '设置累计充值黄金',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    pay: {
+                        cn: '充值',
+                        el: ['value'],
+                        ph: ['数量']
+                    }
+                }
+            }, pet: {
+                cn: "尸宠",
+                func: {
+                    addNowCraftExp: {
+                        cn: '添加飞船经验',
+                        el: ['value'],
+                        ph: ['经验值']
+                    },
+                    setNowCraftLv: {
+                        cn: '设置飞船等级',
+                        el: ['value'],
+                        ph: ['等级']
+                    },
+                    clearAllPet: '清除所有尸宠',
+                    setPetLv: {
+                        cn: '设置当前尸宠等级',
+                        el: ['value'],
+                        ph: ['等级']
+                    },
+                    addNowGenePro: {
+                        cn: '添加当前基因体掉率',
+                        el: ['value'],
+                        ph: ['百分之']
+                    }
+                }
+            }, player: {
+                cn: "角色",
+                func: {
+                    noZuobi: '解除作弊',
+                    isZuobi: '设置作弊',
+                    setHeroLv: {
+                        cn: '设置角色等级',
+                        el: ['value'],
+                        ph: ['等级']
+                    },
+                    addHeroExp: {
+                        cn: '添加角色经验',
+                        el: ['value'],
+                        ph: ['经验值']
+                    },
+                    setHeroExp: {
+                        cn: '设置角色经验',
+                        el: ['value'],
+                        ph: ['经验值']
+                    },
+                    addCoin: {
+                        cn: '添加银币',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    addSore: {
+                        cn: '添加积分',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    clearAllDoubleAdd: '清除所有双倍时间',
+                    setLoveValue: {
+                        cn: '设置好感度',
+                        el: ['value'],
+                        ph: ['好感度']
+                    },
+                    initKeySetting: '初始化按键设置',
+                    openNewPartner: '添加可上场队友个数',
+                    setHeroDefine: {
+                        cn: '设置P1定义',
+                        el: ['str'],
+                        ph: ['角色名']
+                    },
+                    toP1: {
+                        cn: '设置P1',
+                        el: ['str'],
+                        ph: ['角色名']
+                    }
+                }
+            }, save: {
+                cn: "存档",
+                func: {
+                    initPlayerSave: '初始化存档',
+                    autoSaveTime: {
+                        cn: '设置自动存档时间间隔',
+                        el: ['value'],
+                        ph: ['秒']
+                    },
+                    savePlayerSave: '保存存档',
+                    supplePlayerSave: '载入存档(补充处理)',
+                    suppleSummer: '修复存档数据',
+                    logout: '切换存档(返回登录界面)'
+                }
+            }, skill: {
+                cn: "技能",
+                func: {
+                    unlockSkill: '解锁技能系统',
+                    clearNowSkill: '删除当前技能',
+                    addProfi: {
+                        cn: '添加熟练度',
+                        el: ['value'],
+                        ph: ['熟练度']
+                    },
+                    setProfi: {
+                        cn: '设置熟练度',
+                        el: ['value'],
+                        ph: ['熟练度']
+                    },
+                    setDayProfi: {
+                        cn: '设置今日熟练度',
+                        el: ['value'],
+                        ph: ['今日熟练度']
+                    }
+                }
+            }, system: {
+                cn: "系统",
+                func: {
+                    setFrame: {
+                        cn: '设置帧数',
+                        el: ['value'],
+                        ph: ['帧数']
+                    },
+                    setToLocalTime: '开启/关闭本地时间',
+                    newDay: '新的一天',
+                    newWeek: '新的一周',
+                    newWeek6: '新的一周(周六刷新)',
+                    speedOnlineTime: {
+                        cn: '设置在线时间加速倍数',
+                        el: ['value'],
+                        ph: ['倍数']
+                    },
+                    setInitErrorB: '开启/关闭错误输出'
+                }
+            }, task: {
+                cn: "任务",
+                func: {
+                    unlockTask: '解锁任务系统',
+                    unlockMainTask: '解锁所有主线任务',
+                    nowTaskComplete: '完成当前任务',
+                    nowTaskGet: '接取当前任务',
+                    setNowTaskNum: {
+                        cn: '设置当前任务目标次数',
+                        el: ['value'],
+                        ph: ['次数']
+                    }
+                }
+            }, things: {
+                cn: "物品",
+                func: {
+                    addAllThings: {
+                        cn: '添加所有物品',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    addAllKey: {
+                        cn: '添加所有钥匙',
+                        el: ['value'],
+                        ph: ['数量']
+                    },
+                    addPartsAll: {
+                        cn: '添加零件',
+                        el: ['str'],
+                        ph: ['等级,数量']
+                    },
+                    addSpecialParts: {
+                        cn: '添加特殊零件',
+                        el: ['str'],
+                        ph: ['数量']
+                    },
+                    clearBag: '清除当前背包',
+                    clearHouse: '清除当前仓库',
+                    setBagLock: {
+                        cn: '设置当前背包格子',
+                        el: ['value'],
+                        ph: ['解锁位数']
+                    },
+                    sortByTime: '按照日期排序',
+                    delNoPositionThings: '清除位置溢出物品'
+                }
+            }, ui: {
+                cn: "UI",
+                func: {
+                    showApp: {
+                        cn: '显示指定界面',
+                        el: ['str'],
+                        ph: ['代码(标签)']
+                    },
+                    hideStat: '隐藏stat',
+                    hideUI: '显示/隐藏所有界面',
+                    stopHandUp: '显示防加速界面',
+                    showGuide: '显示任务引导',
+                    showHurt: '开启/关闭所有伤害显示',
+                    setEffectUrl: {
+                        cn: '设置特效Url',
+                        el: ['str'],
+                        ph: ['代码,Url']
+                    },
+                    setBulletEffectUrl: {
+                        cn: '设置子弹Url',
+                        el: ['str'],
+                        ph: ['代码,Url']
+                    },
+                    scaleScene: {
+                        cn: '设置视野缩放比例',
+                        el: ['value'],
+                        ph: ['百分之']
+                    }
+                }
+            }, union: {
+                cn: "军队",
+                func: {
+                    showUnionInfo: '显示军队数据',
+                    clearUnionData: '清除军队数据',
+                    setUnionRankLevel: {
+                        cn: '设置军衔等级',
+                        el: ['value'],
+                        ph: ['等级(1-26)']
+                    },
+                    setCreateUnionMoney: {
+                        cn: '设置创建军队所需黄金',
+                        el: ['value'],
+                        ph: ['黄金']
+                    },
+                    setContribution: {
+                        cn: '设置个人贡献',
+                        el: ['value'],
+                        ph: ['贡献值']
+                    },
+                    setNowMapMax: '取消争霸贡献限制',
+                    doVatiables: {
+                        cn: '执行军队变量',
+                        el: ['value'],
+                        ph: ['变量ID']
+                    },
+                    completeAllUnionTask: '完成所有军队任务',
+                    showSuppliesNum: '显示贡献数据',
+                    doUnionTask: {
+                        cn: '完成指定军队任务',
+                        el: ['value'],
+                        ph: ['任务ID']
+                    },
+                    setUnionTitle: {
+                        cn: '设置军队名称',
+                        el: ['str'],
+                        ph: ['名称']
+                    },
+                    showBattleBtn: '显示争霸按钮',
+                    openUnionRole: '开启/关闭职位权限'
+                }
+            }, wilder: {
+                cn: "秘境",
+                func: {
+                    unlockAllWider: '解锁所有秘境',
+                    setNowWiderNum: {
+                        cn: '设置秘境已挑战次数',
+                        el: ['value'],
+                        ph: ['次数']
+                    }
+                }
+            }, post: {
+                cn: "职务",
+                func: {
+                    setPostLv: {
+                        cn: '设置职务等级',
+                        el: ['value'],
+                        ph: ['等级']
+                    },
+                    addPostExp: {
+                        cn: '添加职务经验',
+                        el: ['value'],
+                        ph: ['经验值']
+                    }
+                }
+            }, peak: {
+                cn: "巅峰",
+                func: {
+                    setPeakLv: {
+                        cn: '设置巅峰等级',
+                        el: ['value'],
+                        ph: ['等级']
+                    },
+                    setPeakExp: {
+                        cn: '添加巅峰经验',
+                        el: ['value'],
+                        ph: ['经验值']
+                    }
+                }
+            }
+        };
+        class _inputBox {
+            constructor(el, visible = false) {
+                if (el) {
+                    let input = el.querySelector('._input');
+                    if (!input) {
+                        return undefined;
+                    }
+                    this.el = el;
+                    this.setVisible(visible);
+                    this.input = input;
+                    this.input.setAttribute('type', 'text');
+                };
+            };
+            getInputVal() {
+                let val = this.input.value;
+                if (!val) {
+                    val = '0';
+                };
+                return val;
+            };
+            setInputVal(value) {
+                this.input.value = value;
+            };
+            setTips(tipStr) {
+                if (!isType(tipStr, 'string') || !tipStr) { return; };
+                this.input.setAttribute('placeholder', tipStr);
+            };
+            setVisible(visible = false) {
+                this.el.style.display = visible ? 'inline-block' : 'none';
+            };
+        };
+        class _selectBox extends _inputBox {
+            curPage = 1;
+            maxPage = -1;
+            constructor(el) {
+                if (el) {
+                    super(el, true);
+                    this.setTips(el.id);
+                    let panel = el.querySelector('.panel');
+                    if (!panel) {
+                        return undefined;
+                    };
+                    this.panel = panel;
+                    this.hasSub = el.id === 'type';
+                };
+            };
+            init() {
+                this.input.setAttribute('readonly', '');
+                this.showPanel(false);
+                this.input.addEventListener('click', e => {
+                    if (this.isNull()) { return; };
+                    if (this.showB) {
+                        this.showPanel(false);
+                    } else {
+                        if (curBox) {
+                            curBox.showPanel(false);
+                        }
+                        this.showPanel(!this.showB);
+                    }
+                });
+                this.initItems();
+            };
+            initItems() {
+                let items = this.panel.querySelectorAll('.pItems');
+                items.forEach(item => {
+                    let page = Number(item.getAttribute('page'));
+                    if (page === this.curPage) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    };
+                    item.addEventListener('click', e => {
+                        let el = e.target;
+                        if (el) {
+                            let v_value = el.getAttribute('value');
+                            let v_type = el.getAttribute('type');
+                            //
+                            str.setVisible(false);
+                            value.setVisible(false);
+                            if (this.hasSub) {
+                                let obj = normal[v_value].func;
+                                if (!obj) { return; };
+                                func.clear();
+                                func.setInputVal('');
+                                Object.keys(obj).forEach(key => {
+                                    let cnObj = obj[key];
+                                    func.loadOne(key, insertSpace(isType(cnObj, 'string') ? cnObj : cnObj.cn), v_value);
+                                });
+                                func.initItems();
+                                func.upDateHeight();
+                            } else {
+                                let cnObj = normal[v_type].func[v_value];
+                                if (isType(cnObj, 'object')) {
+                                    let v_msg = cnObj.msg;
+                                    if (isType(v_msg, 'string') && v_msg) {
+                                        modalGroup.showMsg(v_msg);
+                                    } else {
+                                        let v_els = cnObj.el;
+                                        let v_tips = cnObj.ph;
+                                        if (v_els.length === v_tips.length) {
+                                            for (let n in v_els) {
+                                                let v_el = window[v_els[n]];
+                                                let v_tip = v_tips[n];
+                                                if (v_el && v_tip) {
+                                                    v_el.setVisible(true);
+                                                    v_el.setInputVal('');
+                                                    v_el.setTips(v_tip);
+                                                };
+                                            };
+                                        };
+                                    };
+                                };
+                            };
+                            //
+                            this.setInputVal(v_value);
+                            this.showPanel(false);
+                        };
+                    });
+                });
+                if (this.getLen() > maxItemNum - 1) {
+                    let dom_first = '';
+                    let dom_last = '<div class="slider-box flexBox-row"><div class="swiper" id="swiperLeft"><svg class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M187.472937 589.322449c179.809148 137.24378 359.620101 274.467691 539.431055 411.691602 64.01603 48.874492 156.299395 3.225908 156.299395-77.322449V100.306592c0-80.548357-92.283365-126.195135-156.299395-77.342318a8736038.67748 8736038.67748 0 0 1-539.431055 411.691602c-51.013056 38.954735-51.013056 115.733512 0 154.666573z"></path></svg></div><div class="pageBox"><p>第 1 页</p></div><div class="swiper" id="swiperRight"><svg class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="M836.510807 434.657683C656.703466 297.433771 476.896125 160.20986 297.110458 22.964274 233.074559-25.888544 140.812869 19.758235 140.812869 100.306592v823.38501c0 80.548357 92.26169 126.196941 156.297589 77.322449 179.785667-137.225717 359.593008-274.447822 539.400349-411.691602 51.01125-38.933061 51.01125-115.711837 0-154.664766z"></path></svg></div></div>';
+                    let doc = new DOMParser().parseFromString(dom_last, 'text/html');
+                    let node = doc.querySelector('.slider-box');
+                    node.querySelector('#swiperLeft').addEventListener('click', e => {
+                        this.swiperPage(this.curPage - 1);
+                    });
+                    node.querySelector('#swiperRight').addEventListener('click', e => {
+                        this.swiperPage(this.curPage + 1);
+                    });
+                    this.panel.appendChild(node);
+                    items[items.length - 1].style.borderRadius = '0 0 var(--bar-radius) var(--bar-radius)';
+                };
+                this.upDateHeight();
+                this.upDateMaxPage(this.getLen());
+            };
+            upDateHeight() {
+                this.height = 0;
+                this.panel.childNodes.forEach(item => {
+                    this.height += item.clientHeight;
+                });
+            };
+            swiperPage(tarPage) {
+                if (tarPage > this.maxPage) {
+                    this.showPage(1);
+                } else if (tarPage < 1) {
+                    this.showPage(this.maxPage);
+                } else {
+                    this.showPage(tarPage)
+                };
+            };
+            showPage(page) {
+                let _h = this.height;
+                this.curPage = page;
+                this.panel.querySelectorAll('.pItems').forEach(item => {
+                    let p = Number(item.getAttribute('page'));
+                    if (p === page) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    };
+                });
+                this.upDateHeight();
+                if (_h !== this.height) {
+                    this.panel.style.height = `${this.height}px`;
+                    this.panel.style.transitionDuration = '0s';
+                };
+                if (this.maxPage > 1) {
+                    this.panel.querySelector('.pageBox>p').innerText = insertSpace(`第${page}页`);
+                };
+            };
+            upDateMaxPage(len) {
+                this.maxPage = Math.ceil((len + 1) / maxItemNum);
+            };
+            showPanel(visible) {
+                if (visible) {
+                    curBox = this;
+                    this.showPage(1);
+                    this.panel.style.height = `${this.height}px`;
+                    this.panel.style.zIndex = 999;
+                } else {
+                    curBox = null;
+                    this.panel.style.height = 0;
+                    this.panel.style.zIndex = 100;
+                };
+                this.showB = visible;
+                this.panel.style.transitionDuration = '0.5s';
+            };
+            isNull() {
+                return this.getLen() === 0;
+            };
+            getLen() {
+                return this.panel.querySelectorAll('.pItems').length;
+            };
+            clear() {
+                this.panel.innerHTML = '';
+            };
+            loadOne(value, text, type = "null") {
+                let len = this.getLen() + 1;
+                let last = len % maxItemNum === 0;
+                let page = Math.ceil(len / maxItemNum);
+                this.panel.innerHTML += `<div class="pItems" value="${value}" type="${type}" ${last ? 'last="true"' : ''} page="${page}" style="${last ? 'border-radius:0 0 var(--bar-radius) var(--bar-radius);' : ''}">${text}</div>`;
+            };
+        };
+        let modalGroup = {
+            el: document.getElementById('modal'),
+            init() {
+                this.show(false);
+                this.msgbox = this.el.querySelector('#msg-box');
+                let confirm = this.msgbox.querySelector('#confirm');
+                confirm.addEventListener('click', e => {
+                    this.show(false);
+                });
+            },
+            show(visible) {
+                if (visible) {
+                    this.el.style.display = 'flex';
+                } else {
+                    this.el.style.display = 'none';
+                };
+                this.showB = visible;
+            },
+            showMsg(msg) {
+                if (isType(msg, 'string') && msg) {
+                    if (!this.showB) {
+                        this.show(true);
+                    };
+                    this.msgbox.querySelector('#text-area').innerHTML = `<p>${msg}</p>`;
+                };
+            }
+        };
+        let curBox = null;
+        let maxItemNum = 9;
+        //
+        var type = new _selectBox(document.querySelector('#type'));
+        var func = new _selectBox(document.querySelector('#func'));
+        var str = new _inputBox(document.querySelector('#str'));
+        var value = new _inputBox(document.querySelector('#value'));
+        //
+        let els = {
+            close: document.getElementById('close'),
+            refresh: document.getElementById('refresh'),
+        };
+        let sound = document.getElementById('sound');
+        let help = document.getElementById('help');
+        let cheating = document.getElementById('cheating');
+        //
+        function init() {
+            // UI
+            let appName = document.querySelector('#appName>p');
+            appName.innerHTML = insertSpace(appName.innerHTML);
+            // 加载选项
+            Object.keys(normal).forEach(key => {
+                let obj = normal[key];
+                type.loadOne(key, insertSpace(obj['cn']));
+            });
+            // 初始化选择框
+            type.init();
+            func.init();
+            // 初始化模态窗口
+            modalGroup.init();
+            // 易语言对接
+            Object.keys(els).forEach(key => {
+                let el = els[key];
+                el.addEventListener('click', e => {
+                    call_y(`#${key}`);
+                });
+            });
+            sound.addEventListener('click', e => {
+                let el = e.target;
+                let opened = el.getAttribute('state') === 'open';
+                if (opened) {
+                    call_y('#close_sound');
+                    el.setAttribute('state', 'close');
+                } else {
+                    call_y('#open_sound');
+                    el.setAttribute('state', 'open');
+                };
+                let d = opened ? 'M266.417804 400.877059l189.369133-150.280807v522.816527L266.417804 623.122941H92.161282V400.877059H266.417804zM51.208941 324.080355c-19.801549 0-35.842556 16.041007-35.842556 35.842556v304.159596c0 19.790712 16.041007 35.844362 35.842556 35.844362h188.44435c78.275995 62.115778 156.550183 124.231556 234.822566 186.359977 23.48623 18.632927 58.118621 1.907364 58.118621-28.075826V165.796204c0-29.992221-34.632391-46.71959-58.118621-28.074019-78.272382 62.115778-156.546571 124.242393-234.822566 186.35817H51.208941zM596.926483 330.382244c-13.59539-16.264978-11.433349-40.491756 4.831629-54.090759 16.279427-13.597196 40.493563-11.433349 54.090758 4.844272 47.637148 56.993348 95.279715 113.988503 142.916863 170.992689 47.638954-57.004186 95.279715-113.99934 142.929507-170.992689 13.59539-16.277621 37.813138-18.441468 54.079921-4.844272 16.274009 13.597196 18.437856 37.823975 4.842466 54.090759-50.597537 60.542563-101.20591 121.083321-151.801641 181.624078 50.59573 60.540757 101.204104 121.079708 151.801641 181.611434 13.59539 16.277621 11.431543 40.493563-4.842466 54.090759-16.26859 13.608033-40.484532 11.44238-54.079921-4.835241-47.649792-56.993348-95.290552-113.997534-142.929507-170.990883l-142.916863 170.990883c-13.597196 16.277621-37.813138 18.443274-54.090758 4.835241-16.264978-13.597196-18.427018-37.814944-4.831629-54.090759 50.599343-60.531726 101.191461-121.070677 151.799835-181.611434-50.606568-60.542563-101.200492-121.083321-151.799835-181.624078z' : 'M701.78095 343.629034c-10.378519-21.239297-37.17735-28.335921-56.709772-15.025913-19.534229 13.31362-22.731232 40.847581-6.766086 58.279374 49.241068 76.142853 49.241068 174.092156 0 250.236816-15.965146 17.431793-12.768143 44.96756 6.766086 58.279374 19.532423 13.311814 46.331254 6.211578 56.709772-15.022301M888.624993 858.76011c161.822529-202.863375 161.822529-490.660458 0-693.518414-12.538753-18.529973-38.181606-22.503649-55.743447-8.637326-17.560035 13.86271-19.648021 39.725921-4.535409 56.225706 137.182126 175.856829 137.182126 422.483018 0 598.34346-15.112612 16.499786-13.024626 42.362997 4.535409 56.2239 17.563647 13.86271 43.204693 9.889034 55.743447-8.637326zM239.651485 324.076743c78.274189-62.115778 156.544765-124.23878 234.818953-186.356364 23.488036-18.643764 58.118621-1.912783 58.118621 28.074019v692.41301c0 29.988609-34.630585 46.712365-58.118621 28.072213L239.651485 699.921451H51.201716c-19.794324 0-35.838943-16.046425-35.838943-35.84075V359.919299c0-19.792518 16.044619-35.84075 35.838943-35.84075l188.449769-0.001806z m-147.488396 76.800316v222.245882h174.26194l189.367327 150.284419V250.590834l-189.367327 150.288031H92.163089zM695.538667 689.537513c75.32825-106.375301 75.32825-248.701532 0-355.075026';
+                el.innerHTML = `<svg class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path d="${d}"></path></svg>`;
+            });
+            sound.click();
+            help.addEventListener('click', e => {
+                modalGroup.showMsg('111');
+            });
+            cheating.addEventListener('click', e => {
+                let parm1 = type.getInputVal();
+                let parm2 = func.getInputVal();
+                let parm3 = str.getInputVal();
+                let parm4 = value.getInputVal();
+                call_y(`#cheating?type=${parm1}&func=${parm2}&str=${parm3}&value=${parm4}`);
+            });
+            // 阻止默认右键菜单
+            document.addEventListener('contextmenu', e => {
+                e.preventDefault();
+            });
+        };
+        function call_y(func) {
+            window.open(func, '_self');
+        };
+        function isType(value, type) {
+            return typeof value === type;
+        };
+        function insertSpace(text) {
+            return [...text]
+                .map((char, index, array) =>
+                    index < array.length - 1 ? char + " " : char
+                ).join("");
+        };
+        init();
+    </script>
+</body>
+
+</html>
